@@ -1,28 +1,38 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Rule, Wipe } from "@/components/motion";
 import { PageTitle } from "@/components/section";
+import { JsonLd } from "@/components/json-ld";
 import { certificates, experience } from "@/lib/offer";
+import { breadcrumbNode, graph, webPageNode } from "@/lib/schema";
+import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "Duku Constantin, independent developer from Romania. Experience, projects and certifications.",
-};
+const aboutDescription = "Duku Constantin, independent developer from Romania. Experience, projects and certifications.";
+
+export const metadata = pageMeta({ title: "About", description: aboutDescription, path: "/about" });
 
 export default function About() {
   return (
     <>
+      <JsonLd
+        data={graph(
+          webPageNode("/about", "About Duku Constantin", aboutDescription, "AboutPage"),
+          breadcrumbNode([
+            { name: "Home", path: "/" },
+            { name: "About", path: "/about" },
+          ]),
+        )}
+      />
       <PageTitle label="About" title="Duku Constantin" />
       <div className="container-site grid gap-x-3 gap-y-8 pb-16 md:grid-cols-12 md:pb-24">
         <div className="md:col-span-5">
           <div className="md:sticky md:top-4">
-              <Wipe>
-                <div className="relative aspect-square w-full overflow-hidden border border-line bg-[#18181b]">
-                  <Image src="/duku.jpg" alt="Portrait of Duku Constantin" fill priority sizes="(min-width: 768px) 480px, 100vw" className="object-cover" />
-                </div>
-              </Wipe>
+            <Wipe>
+              <div className="relative aspect-square w-full overflow-hidden border border-line bg-[#18181b]">
+                <Image src="/duku.jpg" alt="Portrait of Duku Constantin" fill priority sizes="(min-width: 768px) 480px, 100vw" className="object-cover" />
+              </div>
+            </Wipe>
             <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
               <li>
                 <a className="label !text-accent" href={`mailto:${site.emails[0]}`}>
@@ -46,7 +56,8 @@ export default function About() {
         <div className="md:col-span-7">
           <p className="text-[clamp(1.25rem,2.4vw,1.75rem)] leading-snug">{site.intro}</p>
           <p className="prose-site mt-3 text-muted">
-            I work from Romania, in Romanian and English. Most of my projects run on Next.js, Supabase and Vercel, so the client pays for little infrastructure and has little to maintain.
+            I work from Romania, in Romanian and English. Most of my projects run on Next.js, Supabase and Vercel, so the client pays for little infrastructure and has little to
+            maintain.
           </p>
 
           <section className="pt-12">
