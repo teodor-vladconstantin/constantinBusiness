@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { Rule } from "@/components/motion";
 import { ProjectLine } from "@/components/spine";
 import { TechChip } from "@/components/tech-chip";
@@ -18,10 +19,20 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = await getProject(slug);
-  return { title: `${p?.name ?? "Project"}${p?.study ? " case study" : ""}`, description: p?.oneLiner };
+  return {
+    title: `${p?.name ?? "Project"}${p?.study ? " case study" : ""}`,
+    description: p?.oneLiner,
+  };
 }
 
-type Block = { id: string; title: string; images?: string[]; paragraphs?: string[]; list?: { text: string; path?: string }[]; chips?: string[] };
+type Block = {
+  id: string;
+  title: string;
+  images?: string[];
+  paragraphs?: string[];
+  list?: { text: string; path?: string }[];
+  chips?: string[];
+};
 
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
@@ -34,23 +45,40 @@ export default async function ProjectPage({ params }: Props) {
     ? [
         { id: "problem", title: "Problem", paragraphs: study.problem },
         { id: "missing", title: "What was missing", paragraphs: study.missing },
-        { id: "investigation", title: "How I investigated", paragraphs: study.investigation },
+        {
+          id: "investigation",
+          title: "How I investigated",
+          paragraphs: study.investigation,
+        },
         { id: "decision", title: "What I built", paragraphs: study.decision },
-        { id: "result", title: "Result", paragraphs: study.result, images: resultImages },
+        {
+          id: "result",
+          title: "Result",
+          paragraphs: study.result,
+          images: resultImages,
+        },
       ]
     : [
         { id: "problem", title: "Problem", paragraphs: [project.problem] },
-        { id: "decision", title: "What I built", paragraphs: [project.decision] },
-        { id: "result", title: "Result", paragraphs: [project.result], images: resultImages },
+        {
+          id: "decision",
+          title: "What I built",
+          paragraphs: [project.decision],
+        },
+        {
+          id: "result",
+          title: "Result",
+          paragraphs: [project.result],
+          images: resultImages,
+        },
         { id: "code", title: "In the code", list: project.inCode },
         { id: "scale", title: "Size", chips: project.scale },
       ];
 
-  const meta = [
-    { k: "Role", v: project.role },
-    project.team && { k: "Team", v: project.team },
-    project.context && { k: "Context", v: project.context },
-  ].filter(Boolean) as { k: string; v: string }[];
+  const meta = [{ k: "Role", v: project.role }, project.team && { k: "Team", v: project.team }, project.context && { k: "Context", v: project.context }].filter(Boolean) as {
+    k: string;
+    v: string;
+  }[];
 
   return (
     <article className="container-site pb-16 pt-10 md:pb-24 md:pt-16">
@@ -93,9 +121,11 @@ export default async function ProjectPage({ params }: Props) {
       </div>
 
       {project.preview && (
-        <div className="relative mt-6 aspect-[16/9] overflow-hidden border border-line">
-          <Image src={project.preview} alt={`${project.name} homepage`} fill priority sizes="(min-width: 1248px) 1200px, 100vw" className="object-cover object-top" />
-        </div>
+        <ViewTransition name={`project-${project.slug}`} share="morph" default="none">
+          <div className="relative mt-6 aspect-[16/9] overflow-hidden border border-line">
+            <Image src={project.preview} alt={`${project.name} homepage`} fill priority sizes="(min-width: 1248px) 1200px, 100vw" className="object-cover object-top" />
+          </div>
+        </ViewTransition>
       )}
 
       <div className="mt-8 max-w-[720px]">
