@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 // Sets data-inview="true" once the element enters the viewport.
 // The CSS in globals.css does the animation, so JS stays at one observer.
@@ -28,6 +28,26 @@ export function InView({ children, className = "", threshold = 0.2 }: { children
     <div ref={ref} data-inview={on} className={className}>
       {children}
     </div>
+  );
+}
+
+// Hero headline: each word slides up inside its own mask, one after another.
+// Pure CSS and server-rendered, so it plays before hydration and the text stays real text for crawlers.
+export function Words({ children }: { children: string }) {
+  const words = children.split(" ");
+  return (
+    <>
+      {words.map((w, i) => (
+        <Fragment key={i}>
+          <span className="word-mask">
+            <span className="word" style={{ "--i": i } as CSSProperties}>
+              {w}
+            </span>
+          </span>
+          {i < words.length - 1 ? " " : null}
+        </Fragment>
+      ))}
+    </>
   );
 }
 
