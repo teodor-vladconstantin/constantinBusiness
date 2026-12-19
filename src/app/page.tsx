@@ -3,7 +3,6 @@ import { Reveal, Rule } from "@/components/motion";
 import { Spine, type SpineSection } from "@/components/spine";
 import { LazyContactForm } from "@/components/lazy-contact-form";
 import { LivePreview } from "@/components/live-preview";
-import { Parallax } from "@/components/parallax";
 import { ProjectsRail } from "@/components/projects-rail";
 import { TechChip } from "@/components/tech-chip";
 import { RepoLink, WorkCard } from "@/components/work-card";
@@ -33,7 +32,7 @@ function Featured({ p, n }: { p: Project; n: number }) {
   return (
     <article className="grid items-start gap-x-3 gap-y-3 py-8 md:grid-cols-12 md:py-12">
       <div className="md:col-span-7">
-        <Parallax speed={0.04}>{preview}</Parallax>
+        {preview}
       </div>
       <div className="md:col-span-5">
         <p className="label">{String(n).padStart(2, "0")} / Case study</p>
