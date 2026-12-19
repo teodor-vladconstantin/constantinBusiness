@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Parallax } from "@/components/parallax";
 import { Rule, Wipe } from "@/components/motion";
 import { PageTitle } from "@/components/section";
 import { certificates, experience } from "@/lib/offer";
@@ -19,13 +18,11 @@ export default function About() {
       <div className="container-site grid gap-x-3 gap-y-8 pb-16 md:grid-cols-12 md:pb-24">
         <div className="md:col-span-5">
           <div className="md:sticky md:top-4">
-            <Parallax speed={0.05}>
               <Wipe>
                 <div className="relative aspect-square w-full overflow-hidden border border-line bg-[#18181b]">
                   <Image src="/duku.jpg" alt="Portrait of Duku Constantin" fill priority sizes="(min-width: 768px) 480px, 100vw" className="object-cover" />
                 </div>
               </Wipe>
-            </Parallax>
             <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
               <li>
                 <a className="label !text-accent" href={`mailto:${site.emails[0]}`}>
