@@ -132,6 +132,16 @@ export default async function Home() {
             All work →
           </Link>
         </div>
+        <InView className="border-b border-line pb-10 pt-8 md:pb-14 md:pt-12">
+          <p className="label mb-3">AirLife / search</p>
+          <p className="display !text-[clamp(2.25rem,9vw,5.5rem)]">First organic orders within 2 weeks of SEO.</p>
+          <p className="mt-4 max-w-[52ch] text-[16px] leading-snug text-muted">
+            The orders came from Google, through search and Merchant Center, on a shop that launched with no traffic and no reviews.
+          </p>
+          <Link href="/work/airlife" className="label mt-4 inline-block hover:!text-fg">
+            Read the case study →
+          </Link>
+        </InView>
         <div className="divide-y divide-line">
           {featured.map((p, i) => (
             <Featured key={p.slug} p={p} n={i + 1} />
