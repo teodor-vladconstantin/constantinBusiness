@@ -26,7 +26,7 @@ ThinkUp projects are team work. State role only as far as git history and docs p
 Color: bg #111113, text #F4F4F5, secondary #A1A1AA, hairlines #2A2A2E, accent #EAB308 (one highlight per screen: main CTA, active states, dot-on-line diagram). Body stays off-white.
 Type (next/font/google, latin + latin-ext): headings Poppins bold, line-height 0.95 to 1.05, letter-spacing -0.03em. Body Inter 16 to 18px, max 62ch, line-height 1.5. Labels JetBrains Mono uppercase 12px, letter-spacing 0.08em. Weights 400 and 700 only.
 Layout: 12-col grid, 1200px container, 24px gutters, spacing multiples of 8. Section header: mono number, 1px rule above, title left, content right. Structure from 1px rules. Radius 0 to 2px.
-Bans: gradients, glow, blur, glassmorphism, box shadows, rounded 3-column icon cards, centered hero with two buttons, emoji icons, stock illustrations, fake logos, fake counters, fake testimonials.
+Bans: color gradients (the 1px background grid is a hairline pattern), glow, blur, glassmorphism, box shadows, rounded 3-column icon cards, centered hero with two buttons, emoji icons, stock illustrations, fake logos, fake counters, fake testimonials.
 
 ## Premium layer
 - Dot-on-line diagram as spine. Home: line draws on scroll, accent dot marks active section. Project: three dots (problem, decision, result).
@@ -35,9 +35,9 @@ Bans: gradients, glow, blur, glassmorphism, box shadows, rounded 3-column icon c
 - Principles page "How I build": three numbered principles in large type.
 - Lenis smooth scroll, off under prefers-reduced-motion.
 - One easing: cubic-bezier(0.22, 1, 0.36, 1). Title reveal with overflow mask + translateY, 1px lines via scaleX, clip-path wipes, scroll progress line with mono section indicator. Page transitions under 400ms.
-- Parallax only on hero and case-study images, few px, desktop only.
+- No parallax. Motion answers the visitor's action (scroll, hover, click) and ends in under a second. Words of the hero slide up in a mask, grids and lists enter with a 12px fade, cards lift 4px on hover, live previews get an accent disc cursor (desktop only), a card morphs into its case study with View Transitions. Everything is off under prefers-reduced-motion.
 - Cmd+K command palette. next/og OG images per page. MDX blog with RSS. Optional /now. Vercel Analytics.
-- Out of v1: WebGL, 3D, multi-layer parallax, custom cursor. New ideas go to v2.md.
+- Out of v1: WebGL, 3D, parallax, scroll-jacking, background video. New ideas go to v2.md.
 
 ## Copy rules
 - Short sentences. Direct, specific, observational. No em dashes.

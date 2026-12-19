@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/json-ld";
 import { PageTitle } from "@/components/section";
 import { TechChip } from "@/components/tech-chip";
 import { RepoLink, WorkCard } from "@/components/work-card";
 import { liveHost } from "@/lib/projects";
 import { getProjects } from "@/lib/projects-db";
+import { breadcrumbNode, graph, itemListNode, webPageNode } from "@/lib/schema";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description: "Seven projects with a page each: two case studies, Nyra and Joben, and an intranet, a recruitment portal, a habit app, a youth platform and a shop.",
-};
+const workDescription = "Seven projects with a page each: two case studies, Nyra and Joben, and an intranet, a recruitment portal, a habit app, a youth platform and a shop.";
+
+export const metadata = pageMeta({ title: "Work", description: workDescription, path: "/work" });
 
 export default async function Work() {
   const projects = await getProjects();
@@ -17,6 +18,16 @@ export default async function Work() {
   const others = projects.filter((p) => !p.study);
   return (
     <>
+      <JsonLd
+        data={graph(
+          webPageNode("/work", "Work", workDescription, "CollectionPage"),
+          itemListNode(projects.map((p) => ({ name: p.name, path: `/work/${p.slug}` }))),
+          breadcrumbNode([
+            { name: "Home", path: "/" },
+            { name: "Work", path: "/work" },
+          ]),
+        )}
+      />
       <PageTitle label="Work" title="Work I've shipped" />
       <section className="container-site pb-16 md:pb-24">
         <p className="label mb-4 border-t border-line pt-2">Case studies</p>
