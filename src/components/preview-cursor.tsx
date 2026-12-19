@@ -57,10 +57,18 @@ export function PreviewCursor() {
       else hide();
     };
 
+    // Scrolling moves content under a still pointer without a pointermove, so check what is under it now.
+    const onScroll = () => {
+      if (!on) return;
+      if (!document.elementFromPoint(tx, ty)?.closest?.("[data-cursor]")) hide();
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("pointerleave", hide);
     window.addEventListener("blur", hide);
     return () => {
+      window.removeEventListener("scroll", onScroll);
       document.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", hide);
       window.removeEventListener("blur", hide);
