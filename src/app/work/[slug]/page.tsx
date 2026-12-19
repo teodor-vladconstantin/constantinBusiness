@@ -6,9 +6,12 @@ import { ViewTransition } from "react";
 import { Rule } from "@/components/motion";
 import { ProjectLine } from "@/components/spine";
 import { TechChip } from "@/components/tech-chip";
+import { JsonLd } from "@/components/json-ld";
 import { RepoLink } from "@/components/work-card";
 import { liveHost } from "@/lib/projects";
 import { getProject, getProjects } from "@/lib/projects-db";
+import { breadcrumbNode, graph, projectNode } from "@/lib/schema";
+import { pageMeta, scrub, scrubProject } from "@/lib/seo";
 
 export async function generateStaticParams() {
   return (await getProjects()).map((p) => ({ slug: p.slug }));
@@ -19,10 +22,13 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = await getProject(slug);
-  return {
-    title: `${p?.name ?? "Project"}${p?.study ? " case study" : ""}`,
-    description: p?.oneLiner,
-  };
+  if (!p) return { title: "Project" };
+  return pageMeta({
+    title: `${p.name}${p.study ? " case study" : ""}`,
+    description: scrub(p.oneLiner),
+    path: `/work/${p.slug}`,
+    image: `/work/${p.slug}/opengraph-image`,
+  });
 }
 
 type Block = {
@@ -36,8 +42,9 @@ type Block = {
 
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
-  const project = await getProject(slug);
-  if (!project) notFound();
+  const raw = await getProject(slug);
+  if (!raw) notFound();
+  const project = scrubProject(raw);
   const study = project.study;
   const resultImages = project.resultImages ?? [];
 
@@ -82,6 +89,16 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <article className="container-site pb-16 pt-10 md:pb-24 md:pt-16">
+      <JsonLd
+        data={graph(
+          projectNode(project),
+          breadcrumbNode([
+            { name: "Home", path: "/" },
+            { name: "Work", path: "/work" },
+            { name: project.name, path: `/work/${project.slug}` },
+          ]),
+        )}
+      />
       <p className="label mb-2">
         {study ? "Case study" : "Project"} / {project.year}
       </p>
