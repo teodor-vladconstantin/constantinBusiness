@@ -10,7 +10,15 @@ import { RepoLink, WorkCard } from "@/components/work-card";
 import { embeds, faq, featuredOrder, packages, process, terms } from "@/lib/offer";
 import { liveHost, type Project } from "@/lib/projects";
 import { getProjects } from "@/lib/projects-db";
+import { JsonLd } from "@/components/json-ld";
+import { faqNode, graph, itemListNode, serviceNode, webPageNode } from "@/lib/schema";
+import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
+
+const homeTitle = "Duku Constantin | Freelance developer for web apps, internal tools and AI integrations";
+const homeDescription = "Independent forward deployed engineer from Romania. Fixed-price web apps, internal tools and AI integrations for small teams, delivered in 1 to 3 weeks.";
+
+export const metadata = pageMeta({ title: { absolute: homeTitle }, description: homeDescription, path: "/" });
 
 const sections: SpineSection[] = [
   { id: "work", label: "Work" },
@@ -77,6 +85,14 @@ export default async function Home() {
   const others = all.filter((p) => !featured.includes(p));
   return (
     <>
+      <JsonLd
+        data={graph(
+          webPageNode("/", homeTitle, homeDescription, "ProfilePage"),
+          serviceNode(),
+          faqNode(),
+          itemListNode(featured.map((p) => ({ name: p.name, path: `/work/${p.slug}` }))),
+        )}
+      />
       <Spine sections={sections} />
       <section className="container-site flex min-h-[calc(100svh-59px)] flex-col py-8">
         <div className="my-auto">

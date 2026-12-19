@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Poppins } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { JsonLd } from "@/components/json-ld";
 import { PreviewCursor } from "@/components/preview-cursor";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { graph, personNode, websiteNode } from "@/lib/schema";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -32,7 +34,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.name, template: `%s | ${site.name}` },
   description: "Independent forward deployed engineer. I understand the problem, turn the business need into working software and ship it at the client's budget.",
-  openGraph: { siteName: site.name, type: "website" },
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  openGraph: { siteName: site.name, type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image" },
   alternates: { types: { "application/rss+xml": "/blog/rss.xml" } },
 };
@@ -44,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="label absolute left-1 top-1 z-50 -translate-y-[200%] bg-bg p-1 focus:translate-y-0">
           Skip to content
         </a>
+        <JsonLd data={graph(personNode(), websiteNode())} />
         <SmoothScroll />
         <PreviewCursor />
         <SiteHeader />
