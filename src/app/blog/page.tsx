@@ -1,14 +1,28 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/json-ld";
 import { PageTitle, Section } from "@/components/section";
 import { getPosts } from "@/lib/posts-db";
+import { breadcrumbNode, graph, itemListNode, webPageNode } from "@/lib/schema";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Blog" };
+const blogDescription = "Notes from building web apps, internal tools and AI integrations: what worked, what broke and what it cost.";
+
+export const metadata = pageMeta({ title: "Blog", description: blogDescription, path: "/blog" });
 
 export default async function Blog() {
   const posts = await getPosts();
   return (
     <>
+      <JsonLd
+        data={graph(
+          webPageNode("/blog", "Blog", blogDescription, "CollectionPage"),
+          itemListNode(posts.map((p) => ({ name: p.title, path: `/blog/${p.slug}` }))),
+          breadcrumbNode([
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/blog" },
+          ]),
+        )}
+      />
       <PageTitle label="Blog" title="Notes" />
       <Section n="01" title="Posts">
         {posts.length === 0 ? (
