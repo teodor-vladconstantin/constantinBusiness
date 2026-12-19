@@ -15,6 +15,7 @@ export const site = {
 
 export const nav = [
   { href: "/work", label: "Work" },
+  { href: "/about", label: "About" },
   { href: "/philosophy", label: "How I work" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
