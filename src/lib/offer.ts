@@ -7,7 +7,7 @@ export const featuredOrder = ["airlife", "molted", "nyra"] as const;
 // airlife.ro sends X-Frame-Options SAMEORIGIN. Set ready to true after the AirLife site allows
 // frame-ancestors for this domain. Until then the card shows the screenshot.
 export const embeds: Record<string, { url: string; ready: boolean } | undefined> = {
-  airlife: { url: "https://airlife.ro", ready: false },
+  airlife: { url: "https://airlife.ro", ready: true },
   molted: { url: "https://www.molted.eu/en/", ready: true },
 };
 
